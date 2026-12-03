@@ -1,17 +1,23 @@
 name: World's Front Page — Daily Pipeline
 
 on:
-  schedule:
-    # 4:23 AM Eastern, year-round. The timezone key (GitHub, March 2026)
-    # makes GitHub interpret the cron in America/New_York and handle DST
-    # itself — no more switching the hour by hand in March and November.
-    #
-    # Minute 23 is deliberate: GitHub's scheduler is most overloaded at the
-    # top of the hour (:00, and to a lesser degree :15/:30/:45), which is when
-    # scheduled runs get delayed longest or dropped outright. Don't move this
-    # back to a round number.
-    - cron: '23 4 * * *'
-      timezone: 'America/New_York'
+  # PAUSED 2026-12-03: the daily schedule is switched off while a more
+  # sustainable setup is worked out. The build job was still running every
+  # day and spending Anthropic API credits, while publish sat waiting for the
+  # Mac runner and got cancelled after 24h. To resume, restore this block:
+  #
+  # schedule:
+  #   # 4:23 AM Eastern, year-round. The timezone key (GitHub, March 2026)
+  #   # makes GitHub interpret the cron in America/New_York and handle DST
+  #   # itself — no more switching the hour by hand in March and November.
+  #   #
+  #   # Minute 23 is deliberate: GitHub's scheduler is most overloaded at the
+  #   # top of the hour (:00, and to a lesser degree :15/:30/:45), which is when
+  #   # scheduled runs get delayed longest or dropped outright. Don't move this
+  #   # back to a round number.
+  #   - cron: '23 4 * * *'
+  #     timezone: 'America/New_York'
+
   workflow_dispatch:
     inputs:
       dry_run:
